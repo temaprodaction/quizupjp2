@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz o Druku 3D | UPJP2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="header-title">
+            <svg class="logo-icon" xmlns="http://www.w3d.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 10h-2V4h2v6zm-4 0h-2V4h2v6zm-4 0H8V4h2v6zm10-7H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H4V5h16v14zM8 12h8v4H8z"/>
+            </svg>
+            Quiz o Druku 3D
+        </h1>
+        
+        <div id="quiz-box">
+            <div id="welcome-screen">
+                <p class="author-info">
+                    Cześć! Nazywam się **Artem Muskhadzhiiev** – jestem cyfrowym twórcą stojącym za tym quizem. Projekt powstał w ramach przedmiotu "Aplikacje: kreatywność i zastosowanie", gdzie stawiam na praktyczne wykorzystanie wiedzy. Tutaj nie tylko piszę kod; projektuję interaktywne narzędzia do sprawdzania, jak dobrze znasz świat addytywny.
+                    <br>
+                    <br>
+                    Celem jest sprawdzenie na ile potrafisz w drukarki 3D!
+                </p>
+                
+                <hr>
+                
+                <div id="mode-selection">
+                    <h3>Wybierz Tryb Quizu:</h3>
+                    <button id="exam-mode-btn" class="mode-btn btn mode-tip" data-mode="exam" 
+                            title="Tryb Egzaminu: Pytania są losowe, a powrót do poprzednich pytań jest zablokowany. To idealne środowisko do sprawdzenia wiedzy pod presją czasu.">
+                        Tryb Egzaminu
+                    </button>
+                    <button id="study-mode-btn" class="mode-btn btn mode-tip" data-mode="study" 
+                            title="Tryb Nauki: Pytania są w stałej kolejności (od 1 do 20), z możliwością powrotu do poprzednich. Umożliwia utrwalenie wiedzy.">
+                        Tryb Nauki
+                    </button>
+                </div>
+            </div>
+            
+            <div id="timer-container" class="hide">
+                <span id="timer-label">Pozostały czas: </span>
+                <span id="time-left">0</span> sekund
+            </div>
+            
+            <div id="progress-text" class="hide"></div>
+            
+            <div id="question-container" class="hide">
+                <div id="question">Pytanie</div>
+                <div id="answer-buttons" class="btn-grid">
+                    <button class="btn">Odpowiedź 1</button>
+                    <button class="btn">Odpowiedź 2</button>
+                    <button class="btn">Odpowiedź 3</button>
+                    <button class="btn">Odpowiedź 4</button>
+                </div>
+            </div>
+            
+            <div id="feedback-emoji"></div>
+            
+            <div id="controls" class="hide"> 
+                <button id="prev-btn" class="nav-btn btn hide">Poprzednie Pytanie</button>
+                <button id="next-btn" class="nav-btn btn hide">Następne Pytanie</button>
+            </div>
+        </div>
+        
+        <div id="result-container" class="hide">
+            <h2>🎉 Twój Wynik:</h2>
+            <p id="final-score"></p>
+            <button id="restart-btn" class="btn">Spróbuj Ponownie</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

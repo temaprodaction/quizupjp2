@@ -1,0 +1,259 @@
+/* Definicja Kolorów Uniwersytetu Papieskiego Jana Pawła II */
+:root {
+    --upjp2-dark-red: #800000; /* Głęboki Ciemnoczerwony / Burgund (kolor podstawowy) */
+    --upjp2-light: #ffffff;    /* Biały (tło quizu i tekst przycisków) */
+    --upjp2-accent: #e0e0e0;   /* Jasnoszary/Srebrny akcent (tło przycisków odpowiedzi) */
+    --upjp2-accent-hover: #cccccc; /* Ciemniejszy odcień akcentu */
+    --upjp2-incorrect: #dc3545; /* Czerwony do błędu */
+    --upjp2-correct: #28a745;   /* Zielony do poprawnej odpowiedzi */
+    --upjp2-text: #333333; /* Ciemny tekst */
+}
+
+/* Ustawienia bazowe i CZCIONKA */
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Roboto', Arial, sans-serif; /* Żywa, nowoczesna czcionka */
+    color: var(--upjp2-text); 
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--upjp2-dark-red); 
+    color: var(--upjp2-dark-red);
+}
+
+.container {
+    background-color: var(--upjp2-light); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.4); 
+    width: 800px;
+    max-width: 90%;
+}
+
+/* ------------------- NAGŁÓWEK I LOGO ------------------- */
+.header-title {
+    color: var(--upjp2-dark-red);
+    text-align: center;
+    border-bottom: 3px solid var(--upjp2-dark-red); 
+    padding-bottom: 10px;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    gap: 10px; 
+    font-weight: 700; 
+}
+
+.logo-icon {
+    width: 35px; 
+    height: 35px;
+    color: var(--upjp2-dark-red); 
+}
+
+/* ------------------- EKRAN POWITALNY ------------------- */
+#welcome-screen {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+}
+
+.author-info {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+#welcome-screen hr {
+    border: none;
+    border-top: 1px solid var(--upjp2-accent-hover);
+    margin: 20px auto 0;
+    width: 80%;
+}
+
+#mode-selection {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#mode-selection h3 {
+    color: var(--upjp2-dark-red);
+    font-weight: 700;
+    margin-top: 25px;
+    font-size: 1.4rem;
+}
+
+/* Nowa stylizacja przycisków wyboru trybu (dostępne tylko na welcome-screen) */
+.mode-btn {
+    width: 45%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 15px 30px;
+    background-color: var(--upjp2-dark-red); 
+    color: var(--upjp2-light);
+    border: 2px solid var(--upjp2-dark-red);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.mode-btn:hover {
+    background-color: #660000; 
+    border-color: #660000;
+    transform: translateY(-2px);
+}
+
+.mode-tip {
+    cursor: help; /* Kursor, by sugerować dymek title */
+}
+
+/* ------------------- TRYB QUIZU ------------------- */
+
+/* Licznik Czasu */
+#timer-container {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--upjp2-dark-red);
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 2px solid var(--upjp2-dark-red);
+    border-radius: 5px;
+    background-color: var(--upjp2-accent);
+}
+
+#time-left {
+    font-size: 1.5rem;
+    padding: 0 5px;
+}
+
+/* Wskaźnik Postępu Pytania */
+#progress-text {
+    text-align: right;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--upjp2-dark-red);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--upjp2-accent-hover);
+}
+
+/* Sekcja Pytania - Wyśrodkowanie */
+#question-container {
+    text-align: center; 
+}
+
+#question {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 700; 
+}
+
+/* Siatka Odpowiedzi */
+.btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 10px;
+    margin: 20px auto; 
+    max-width: 80%; 
+}
+
+/* Stylizacja Przycisków Odpowiedzi */
+.btn {
+    background-color: var(--upjp2-accent); 
+    border: 2px solid var(--upjp2-accent-hover); 
+    border-radius: 5px;
+    padding: 12px 20px; 
+    font-size: 1rem;
+    color: var(--upjp2-dark-red);
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover:not(.correct):not(.incorrect) {
+    background-color: var(--upjp2-accent-hover);
+    transform: translateY(-2px); 
+}
+
+/* Wyróżnienie zaznaczonej odpowiedzi */
+.btn.selected {
+    border: 2px solid var(--upjp2-dark-red);
+}
+
+/* Klasy statusu */
+.btn.correct {
+    background-color: var(--upjp2-correct); 
+    color: var(--upjp2-light);
+}
+
+.btn.incorrect {
+    background-color: var(--upjp2-incorrect); 
+    color: var(--upjp2-light);
+}
+
+/* Buźki Informacji Zwrotnej */
+#feedback-emoji {
+    text-align: center;
+    font-size: 3.5rem; 
+    height: 3.5rem; 
+    margin: 15px 0 10px 0;
+}
+
+/* ------------------- NAWIGACJA (NEXT/PREV) ------------------- */
+#controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 0 10%;
+}
+
+.nav-btn {
+    width: 45%;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    background-color: var(--upjp2-dark-red); 
+    color: var(--upjp2-light);
+    border: 2px solid var(--upjp2-dark-red);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.nav-btn:hover {
+    background-color: #660000; 
+    border-color: #660000;
+    transform: translateY(-2px);
+}
+
+
+/* ------------------- WYNIK KOŃCOWY ------------------- */
+#result-container {
+    text-align: center;
+}
+
+#final-score {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--upjp2-dark-red);
+    margin: 20px 0;
+}
+
+/* Elementy ukryte (ważne: !important gwarantuje ukrycie mimo flexbox/grid) */
+.hide {
+    display: none !important;
+}
+
+/* Ukrycie domyślnych przycisków START/NEXT/PREV przed rozpoczęciem */
+.start-btn, .next-btn {
+    display: none !important; 
+}
